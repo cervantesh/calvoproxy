@@ -25,6 +25,15 @@ out — see v0.7.1.
   compressor engine is unaffected; only the optional CalvoProxy engine is
   removed.
 
+### Documentation
+
+- **Windows binary install now documents a persistent CLI.** The prebuilt
+  binary instructions (README and README.es) show how to add the install
+  directory, not the `.exe`, to the per-user `PATH`, how to confirm it from a
+  new terminal with `Get-Command calvoproxy` and `calvoproxy --version`, and
+  make clear that `PATH` neither starts the proxy nor sets up automatic
+  startup.
+
 ## [0.20.5] — 2026-11-27
 
 ### Security
