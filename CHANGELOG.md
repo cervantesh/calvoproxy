@@ -11,6 +11,15 @@ out — see v0.7.1.
 
 ## [Unreleased]
 
+### Fixed
+
+- **An unknown command now fails instead of starting a second server.** The
+  server takes no arguments, but anything `main` did not recognise fell through
+  to booting it: a typo, or `compact-tools` after 0.21.0 removed it, loaded the
+  policy and score store and then failed to bind next to the proxy already
+  running. It now prints `unknown command "..."` with the usage and exits 2.
+  `calvoproxy help` (also `--help`, `-h`) prints the command list.
+
 ## [0.21.0] — 2026-11-29
 
 ### Removed
