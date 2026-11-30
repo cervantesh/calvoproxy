@@ -11,6 +11,8 @@ out — see v0.7.1.
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-11-29
+
 ### Removed
 
 - **CalvoProxy no longer ships client-side conversation compaction.** The
@@ -1357,7 +1359,8 @@ change to the running proxy.
 ### Added
 - First public release: open-source scaffolding, Docker, CI/release pipeline.
 
-[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.20.5...HEAD
+[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.21.0
 [0.20.5]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.5
 [0.20.4]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.4
 [0.20.3]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.3
