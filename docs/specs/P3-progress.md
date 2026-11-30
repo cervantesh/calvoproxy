@@ -26,8 +26,8 @@
 - **The panel had already flagged it in round 1** and I did not listen hard
   enough: one of the three said that of the six points "the one worth least as
   framed in the brief is P3". I cut the scope but built it anyway.
-- Both engines moved to `github.com/cervantesh/cervo-compress`, where Hermes can
-  import them. `dedup` left the proxy entirely; `toolcap` stayed, reframed as a
+- Both engines moved to a client-owned library. `dedup` left the proxy entirely;
+  `toolcap` stayed, reframed as a
   transport guard governed by `PROXY_TOOL_RESULT_LIMIT` instead of
   `PROXY_COMPRESS_*`.
 - The library also took the adversarial corpus (unclosed fences, nested JSON,

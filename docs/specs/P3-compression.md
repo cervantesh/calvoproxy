@@ -4,7 +4,7 @@ Reference architecture: [ARCHITECTURE-6.md](../ARCHITECTURE-6.md).
 
 > **This spec changed scope after being implemented.** The original version described two
 > compression engines inside the proxy. They were in the wrong layer and moved to
-> `github.com/cervantesh/cervo-compress`. What remains here is the only part that really is a
+> a client-owned library. What remains here is the only part that really is a
 > proxy's business. The full reasoning is in §2, because the mistake is more instructive than
 > the result.
 
@@ -59,6 +59,5 @@ carry half a megabyte in one message".
 
 ## 5. Out of scope
 
-Anything that is context management. It lives in
-[`cervo-compress`](https://github.com/cervantesh/cervo-compress), as a library, so that
-whoever owns the conversation can use it.
+Anything that is context management. It belongs in a client-side library so
+that whoever owns the conversation can use it.
