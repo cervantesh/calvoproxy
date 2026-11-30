@@ -14,9 +14,9 @@ import (
 // requires knowing that conversation — which tool result still matters, what
 // the user is doing, whether a block can be fetched back if the model asks for
 // it. The proxy sees a stateless snapshot and knows none of that. Hermes and
-// the coding agents do; they own the conversation. Those engines now live in
-// github.com/cervantesh/cervo-compress, where the client that should be making
-// the call can import them.
+// the coding agents do; they own the conversation. Conversation-compaction
+// engines therefore belong in client-side libraries, where the caller making
+// the decision can use them directly.
 //
 // What DOES belong here is a size guard, in the same family as
 // PROXY_MAX_RESPONSE_BYTES: a single tool result of several hundred kilobytes

@@ -157,9 +157,9 @@ which already re-serialises per attempt (`router_fallback.go:108`).
 `dry-run` mode (measures the saving, applies nothing) and an env kill-switch. If an engine
 fails or the saving falls below the threshold, the original body is forwarded intact.
 
-> **Superseded after release 0.11.0.** Both engines left the proxy for
-> [`cervo-compress`](https://github.com/cervantesh/cervo-compress); deciding what a conversation
-> may lose requires knowing that conversation, which a stateless gateway does not. What stayed
+> **Superseded after release 0.11.0.** Both engines left the proxy for a
+> client-owned library; deciding what a conversation may lose requires knowing
+> that conversation, which a stateless gateway does not. What stayed
 > is a transport-level size guard. See [P3-compression.md](specs/P3-compression.md) §2.
 
 ### D7 — Order: **P1 → P6 → (P2 ∥ P4) → P5 → P3**. Unanimous after arbitration.
