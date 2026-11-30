@@ -11,6 +11,8 @@ out — see v0.7.1.
 
 ## [Unreleased]
 
+## [0.21.1] — 2026-11-30
+
 ### Fixed
 
 - **An unknown command now fails instead of starting a second server.** The
@@ -1368,7 +1370,8 @@ change to the running proxy.
 ### Added
 - First public release: open-source scaffolding, Docker, CI/release pipeline.
 
-[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.21.1...HEAD
+[0.21.1]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.21.1
 [0.21.0]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.21.0
 [0.20.5]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.5
 [0.20.4]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.4
