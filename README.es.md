@@ -663,6 +663,33 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 .\calvoproxy.exe
 ```
 
+Ejecutar `.\calvoproxy.exe` solo permite usar la CLI mientras esa carpeta sea
+el directorio actual. Para una instalación permanente por usuario, conservá
+los archivos extraídos en una carpeta estable y agregá una sola vez la
+**carpeta** (no el archivo `.exe`) al `PATH` del usuario:
+
+```powershell
+$installDir = Join-Path $env:USERPROFILE "calvoproxy"
+$userPathValue = [Environment]::GetEnvironmentVariable("Path", "User")
+$pathEntries = @($userPathValue -split ";" | Where-Object { $_ })
+if ($pathEntries -notcontains $installDir) {
+    [Environment]::SetEnvironmentVariable(
+        "Path", (($pathEntries + $installDir) -join ";"), "User"
+    )
+}
+```
+
+Abrí una terminal nueva y comprobá la resolución del comando y la versión:
+
+```powershell
+Get-Command calvoproxy
+calvoproxy --version
+```
+
+El `PATH` solo permite que la terminal encuentre la CLI. **No** inicia
+CalvoProxy ni configura el arranque automático; ejecutá `calvoproxy` por
+separado o instalá un servicio/tarea apropiado para el host.
+
 **macOS / Linux:**
 
 ```bash

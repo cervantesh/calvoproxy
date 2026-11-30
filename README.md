@@ -784,6 +784,33 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 .\calvoproxy.exe
 ```
 
+Running `.\calvoproxy.exe` only makes the CLI available while that extracted
+folder is your current directory. For a permanent per-user installation, keep
+the extracted files in a stable directory and add the **directory** (not the
+`.exe` file) to the user `PATH` once:
+
+```powershell
+$installDir = Join-Path $env:USERPROFILE "calvoproxy"
+$userPathValue = [Environment]::GetEnvironmentVariable("Path", "User")
+$pathEntries = @($userPathValue -split ";" | Where-Object { $_ })
+if ($pathEntries -notcontains $installDir) {
+    [Environment]::SetEnvironmentVariable(
+        "Path", (($pathEntries + $installDir) -join ";"), "User"
+    )
+}
+```
+
+Open a new terminal, then prove command resolution and the installed version:
+
+```powershell
+Get-Command calvoproxy
+calvoproxy --version
+```
+
+`PATH` only lets the shell find the CLI. It does **not** start CalvoProxy or
+configure automatic startup; run `calvoproxy` separately or install an
+appropriate service/task for the host.
+
 **macOS / Linux:**
 
 ```bash
