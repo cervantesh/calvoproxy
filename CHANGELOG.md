@@ -11,6 +11,17 @@ out — see v0.7.1.
 
 ## [Unreleased]
 
+## [0.21.1] — 2026-11-30
+
+### Fixed
+
+- **An unknown command now fails instead of starting a second server.** The
+  server takes no arguments, but anything `main` did not recognise fell through
+  to booting it: a typo, or `compact-tools` after 0.21.0 removed it, loaded the
+  policy and score store and then failed to bind next to the proxy already
+  running. It now prints `unknown command "..."` with the usage and exits 2.
+  `calvoproxy help` (also `--help`, `-h`) prints the command list.
+
 ## [0.21.0] — 2026-11-29
 
 ### Removed
@@ -1359,7 +1370,8 @@ change to the running proxy.
 ### Added
 - First public release: open-source scaffolding, Docker, CI/release pipeline.
 
-[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.21.1...HEAD
+[0.21.1]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.21.1
 [0.21.0]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.21.0
 [0.20.5]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.5
 [0.20.4]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.4

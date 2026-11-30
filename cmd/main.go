@@ -441,6 +441,11 @@ func main() {
 		case "version", "--version", "-v":
 			fmt.Println("CalvoProxy " + version)
 			return
+		case "help", "--help", "-h":
+			printUsage(os.Stdout)
+			return
+		default:
+			os.Exit(unknownCommand(os.Args[1], os.Stderr))
 		}
 	}
 	// Remove any leftover <exe>.old from a prior Windows self-update.
