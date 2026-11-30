@@ -11,6 +11,20 @@ out — see v0.7.1.
 
 ## [Unreleased]
 
+### Removed
+
+- **CalvoProxy no longer ships client-side conversation compaction.** The
+  `calvoproxy compact-tools` command, the bundled Hermes context-engine
+  integration (`integrations/hermes/`), the vendored `cervo-compress`
+  dependency and the client-compaction metadata contract
+  (`docs/specs/client-compaction-contract.md`) are gone. Deciding what a
+  conversation may lose needs to know that conversation, so the history belongs
+  to the client that owns it, the same reasoning that took the compression
+  engines out of the proxy after 0.11.0. The proxy keeps only its opt-in
+  transport-size guard (`PROXY_TOOL_RESULT_LIMIT`). Hermes' own built-in
+  compressor engine is unaffected; only the optional CalvoProxy engine is
+  removed.
+
 ## [0.20.5] — 2026-11-27
 
 ### Security
