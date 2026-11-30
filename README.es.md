@@ -665,11 +665,15 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 
 Ejecutar `.\calvoproxy.exe` solo permite usar la CLI mientras esa carpeta sea
 el directorio actual. Para una instalación permanente por usuario, conservá
-los archivos extraídos en una carpeta estable y agregá una sola vez la
-**carpeta** (no el archivo `.exe`) al `PATH` del usuario:
+los archivos extraídos en una carpeta estable (el fragmento de abajo los copia
+a `%USERPROFILE%\calvoproxy`; cambiá `$installDir` para usar otra) y agregá
+una sola vez esa **carpeta** (no el archivo `.exe`) al `PATH` del usuario:
 
 ```powershell
+# Ejecutalo desde la carpeta extraida: primero la copia a una ubicacion estable.
 $installDir = Join-Path $env:USERPROFILE "calvoproxy"
+New-Item -ItemType Directory -Force -Path $installDir | Out-Null
+Copy-Item -Path .\* -Destination $installDir -Recurse -Force
 $userPathValue = [Environment]::GetEnvironmentVariable("Path", "User")
 $pathEntries = @($userPathValue -split ";" | Where-Object { $_ })
 if ($pathEntries -notcontains $installDir) {

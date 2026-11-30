@@ -786,11 +786,15 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 
 Running `.\calvoproxy.exe` only makes the CLI available while that extracted
 folder is your current directory. For a permanent per-user installation, keep
-the extracted files in a stable directory and add the **directory** (not the
-`.exe` file) to the user `PATH` once:
+the extracted files in a stable directory (the snippet below copies them to
+`%USERPROFILE%\calvoproxy`; change `$installDir` to use another one) and add
+that **directory** (not the `.exe` file) to the user `PATH` once:
 
 ```powershell
+# Run from the extracted folder: copies it to a stable location first.
 $installDir = Join-Path $env:USERPROFILE "calvoproxy"
+New-Item -ItemType Directory -Force -Path $installDir | Out-Null
+Copy-Item -Path .\* -Destination $installDir -Recurse -Force
 $userPathValue = [Environment]::GetEnvironmentVariable("Path", "User")
 $pathEntries = @($userPathValue -split ";" | Where-Object { $_ })
 if ($pathEntries -notcontains $installDir) {
