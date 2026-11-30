@@ -3,6 +3,24 @@ package router
 import "testing"
 
 func TestDefaultAttemptTargetResolver(t *testing.T) {
+	// This test is about the built-in defaults, so it must not see the host's
+	// overrides. A dev box that runs the proxy locally sets e.g.
+	// PROXY_OLLAMA_URL=http://localhost:11434, and the "ollama" case then failed
+	// under a plain `go test` while passing in CI and in scripts/verify.sh, which
+	// scrubs the environment. Empty counts as unset (envValue trims).
+	for _, key := range []string{
+		"PROXY_AGENTIC_URL",
+		"PROXY_ANTHROPIC_URL",
+		"PROXY_CEREBRAS_URL",
+		"PROXY_GROQ_URL",
+		"PROXY_OLLAMA_URL",
+		"PROXY_OPENAI_URL",
+		"PROXY_OPENROUTER_MESSAGES_URL",
+		"PROXY_OPENROUTER_URL",
+	} {
+		t.Setenv(key, "")
+	}
+
 	resolver := DefaultAttemptTargetResolver{}
 	tests := []struct {
 		name    string
