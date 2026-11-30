@@ -346,9 +346,8 @@ needs. Off unless you set it.
 
 **Context compression proper is not the proxy's job** and does not live here.
 Deciding what a conversation may lose needs to know that conversation — which
-tool result still matters, whether a block can be fetched back. The engines for
-that are a library, [`cervo-compress`](https://github.com/cervantesh/cervo-compress),
-so the client that owns the conversation can make the call.
+tool result still matters, whether a block can be fetched back. That capability
+belongs in the client that owns the conversation.
 
 ### Dashboard (`/dashboard`)
 
@@ -370,12 +369,6 @@ calvoproxy setup claude-code --revert     # undo, byte for byte
 ```
 
 Supported: `hermes`, `claude-code`, `codex`.
-
-Hermes can also own proactive conversation compaction while continuing to use
-CalvoProxy only for routing. The optional context-engine integration, local
-`cervo-compress` bridge, safe native fallback, and shared Pi/Hermes metadata
-contract are documented in
-[`client-compaction-contract.md`](docs/specs/client-compaction-contract.md).
 
 Editing another program's config is the one destructive thing this tool does, so
 **`--check` is the default and never touches disk**, every write is preceded by a
@@ -783,6 +776,37 @@ Download the archive for your platform from the
 $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 .\calvoproxy.exe
 ```
+
+Running `.\calvoproxy.exe` only makes the CLI available while that extracted
+folder is your current directory. For a permanent per-user installation, keep
+the extracted files in a stable directory (the snippet below copies them to
+`%USERPROFILE%\calvoproxy`; change `$installDir` to use another one) and add
+that **directory** (not the `.exe` file) to the user `PATH` once:
+
+```powershell
+# Run from the extracted folder: copies it to a stable location first.
+$installDir = Join-Path $env:USERPROFILE "calvoproxy"
+New-Item -ItemType Directory -Force -Path $installDir | Out-Null
+Copy-Item -Path .\* -Destination $installDir -Recurse -Force
+$userPathValue = [Environment]::GetEnvironmentVariable("Path", "User")
+$pathEntries = @($userPathValue -split ";" | Where-Object { $_ })
+if ($pathEntries -notcontains $installDir) {
+    [Environment]::SetEnvironmentVariable(
+        "Path", (($pathEntries + $installDir) -join ";"), "User"
+    )
+}
+```
+
+Open a new terminal, then prove command resolution and the installed version:
+
+```powershell
+Get-Command calvoproxy
+calvoproxy --version
+```
+
+`PATH` only lets the shell find the CLI. It does **not** start CalvoProxy or
+configure automatic startup; run `calvoproxy` separately or install an
+appropriate service/task for the host.
 
 **macOS / Linux:**
 

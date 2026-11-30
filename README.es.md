@@ -65,12 +65,6 @@ custom_providers:
 - **El gateway NO relee `config.yaml` en caliente.** Reinicialo después de
   editar, o no cambia nada.
 
-Hermes también puede ser dueño de la compactación proactiva de la conversación
-sin sacar estado hacia CalvoProxy. La integración opcional del motor de
-contexto, el puente local de `cervo-compress`, el fallback nativo seguro y el
-contrato de metadatos compartido con Pi están documentados en
-[`client-compaction-contract.md`](docs/specs/client-compaction-contract.md).
-
 Confirmá que surtió efecto — los contadores del propio proxy son la única
 prueba:
 
@@ -662,6 +656,37 @@ Bajá el archivo para tu plataforma desde la página de
 $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 .\calvoproxy.exe
 ```
+
+Ejecutar `.\calvoproxy.exe` solo permite usar la CLI mientras esa carpeta sea
+el directorio actual. Para una instalación permanente por usuario, conservá
+los archivos extraídos en una carpeta estable (el fragmento de abajo los copia
+a `%USERPROFILE%\calvoproxy`; cambiá `$installDir` para usar otra) y agregá
+una sola vez esa **carpeta** (no el archivo `.exe`) al `PATH` del usuario:
+
+```powershell
+# Ejecutalo desde la carpeta extraida: primero la copia a una ubicacion estable.
+$installDir = Join-Path $env:USERPROFILE "calvoproxy"
+New-Item -ItemType Directory -Force -Path $installDir | Out-Null
+Copy-Item -Path .\* -Destination $installDir -Recurse -Force
+$userPathValue = [Environment]::GetEnvironmentVariable("Path", "User")
+$pathEntries = @($userPathValue -split ";" | Where-Object { $_ })
+if ($pathEntries -notcontains $installDir) {
+    [Environment]::SetEnvironmentVariable(
+        "Path", (($pathEntries + $installDir) -join ";"), "User"
+    )
+}
+```
+
+Abrí una terminal nueva y comprobá la resolución del comando y la versión:
+
+```powershell
+Get-Command calvoproxy
+calvoproxy --version
+```
+
+El `PATH` solo permite que la terminal encuentre la CLI. **No** inicia
+CalvoProxy ni configura el arranque automático; ejecutá `calvoproxy` por
+separado o instalá un servicio/tarea apropiado para el host.
 
 **macOS / Linux:**
 

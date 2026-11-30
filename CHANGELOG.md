@@ -11,6 +11,31 @@ out — see v0.7.1.
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-11-29
+
+### Removed
+
+- **CalvoProxy no longer ships client-side conversation compaction.** The
+  `calvoproxy compact-tools` command, the bundled Hermes context-engine
+  integration (`integrations/hermes/`), the vendored `cervo-compress`
+  dependency and the client-compaction metadata contract
+  (`docs/specs/client-compaction-contract.md`) are gone. Deciding what a
+  conversation may lose needs to know that conversation, so the history belongs
+  to the client that owns it, the same reasoning that took the compression
+  engines out of the proxy after 0.11.0. The proxy keeps only its opt-in
+  transport-size guard (`PROXY_TOOL_RESULT_LIMIT`). Hermes' own built-in
+  compressor engine is unaffected; only the optional CalvoProxy engine is
+  removed.
+
+### Documentation
+
+- **Windows binary install now documents a persistent CLI.** The prebuilt
+  binary instructions (README and README.es) show how to add the install
+  directory, not the `.exe`, to the per-user `PATH`, how to confirm it from a
+  new terminal with `Get-Command calvoproxy` and `calvoproxy --version`, and
+  make clear that `PATH` neither starts the proxy nor sets up automatic
+  startup.
+
 ## [0.20.5] — 2026-11-27
 
 ### Security
@@ -1334,7 +1359,8 @@ change to the running proxy.
 ### Added
 - First public release: open-source scaffolding, Docker, CI/release pipeline.
 
-[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.20.5...HEAD
+[Unreleased]: https://github.com/cervantesh/calvoproxy/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.21.0
 [0.20.5]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.5
 [0.20.4]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.4
 [0.20.3]: https://github.com/cervantesh/calvoproxy/releases/tag/v0.20.3
